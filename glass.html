@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Wedding Invitation — Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Noto+Serif+Tamil:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+body.is-locked { overflow: hidden; height: 100dvh; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; }
+
+/* Opening overlay */
+.opening-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top, 20px)) 20px max(24px, env(safe-area-inset-bottom, 24px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  overflow-y: auto;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.opening-screen.is-opening {
+  opacity: 0;
+  transform: translateY(-28px) scale(1.03);
+  pointer-events: none;
+}
+.open-topbar {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.open-topbar span { overflow-wrap: anywhere; }
+.open-card {
+  width: 100%;
+  max-width: 420px;
+  margin: auto 0;
+  padding: clamp(24px, 6vw, 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.env-wrap {
+  width: 100%;
+  max-width: 230px;
+  cursor: pointer;
+}
+.env-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.env-flap {
+  transform-box: fill-box;
+  transform-origin: top center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.opening-screen.is-opening .env-flap { transform: rotateX(165deg); }
+.env-seal-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+}
+.opening-screen.is-opening .env-seal-group { transform: scale(1.25); opacity: 0; }
+.open-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.open-copy {
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  color: var(--ink-muted);
+  max-width: 30ch;
+}
+.open-couple-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.open-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.open-btn:hover { transform: translateY(-2px); }
+.open-btn:active { transform: scale(0.98); }
+
+/* Layout */
+.page-wrap { position: relative; z-index: 10; }
+.sec { padding: clamp(48px, 8vw, 84px) clamp(16px, 5vw, 40px); }
+.container { width: 100%; max-width: 1040px; margin: 0 auto; }
+.sec-head { text-align: center; display: flex; flex-direction: column; gap: 6px; margin-bottom: 32px; }
+.sec-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sec-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+/* Hero */
+.hero-card {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vw, 68px) clamp(20px, 6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+}
+.hero-pill {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hero-couple {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+.hero-rule { width: 64px; height: 1px; background: currentColor; opacity: 0.25; }
+.hero-date {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 4.5vw, 2rem);
+}
+.hero-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Ceremony */
+.ceremony-card {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 22px;
+}
+.parents-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-items: center;
+}
+@media (min-width: 720px) {
+  .parents-grid:not(.single-parent) { grid-template-columns: 1fr auto 1fr; gap: 18px; }
+}
+.parent-name { font-weight: 700; font-size: clamp(0.95rem, 2.5vw, 1.08rem); overflow-wrap: anywhere; }
+.parent-and { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--accent); }
+.ceremony-tag { font-size: clamp(0.92rem, 2.5vw, 1.02rem); color: var(--ink-muted); max-width: 44ch; }
+.ceremony-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 22px;
+}
+.c-name {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.c-amp { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; color: var(--ink-muted); }
+
+/* Events Grid */
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+@media (min-width: 760px) {
+  .events-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+}
+.ev-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ev-card:hover { transform: translateY(-4px); }
+.ev-top { display: flex; align-items: flex-start; gap: 16px; }
+.ev-badge {
+  width: 56px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ev-day { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ev-mon { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+.ev-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ev-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.ev-time { font-size: 0.78rem; font-weight: 700; color: var(--accent); }
+.ev-where { font-size: 0.88rem; color: var(--ink-muted); margin-top: 2px; overflow-wrap: anywhere; }
+.ev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; padding-top: 12px; }
+.ev-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+.ev-link:hover { transform: translateY(-1px); }
+
+/* Countdown */
+.cd-wrap { max-width: 660px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; gap: 26px; }
+.cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2.5vw, 18px); }
+.cd-box { padding: clamp(14px, 3vw, 22px) 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cd-num {
+  font-family: var(--font-mono);
+  font-size: clamp(1.45rem, 6vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+.cd-lbl { font-size: clamp(0.64rem, 2vw, 0.74rem); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); }
+@keyframes cdPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.cd-tick { animation: cdPop 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Featured Main Event */
+.featured-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.featured-card {
+  padding: clamp(32px, 6vw, 52px) clamp(22px, 5vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.featured-pill {
+  padding: 5px 16px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6.5vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.featured-meta { font-size: clamp(0.9rem, 2.5vw, 1.02rem); font-weight: 600; }
+.featured-where { font-size: clamp(0.9rem, 2.5vw, 1rem); opacity: 0.9; max-width: 44ch; overflow-wrap: anywhere; }
+.featured-actions {
+  width: 100%;
+  max-width: 380px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 8px;
+}
+@media (max-width: 350px) { .featured-actions { grid-template-columns: 1fr; } }
+.feat-btn {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease;
+}
+.feat-btn:hover { transform: translateY(-2px); }
+
+/* Closing */
+.closing-sec { text-align: center; }
+.closing-inner { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.closing-note {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 4.5vw, 1.9rem);
+  line-height: 1.35;
+}
+.wa-btn {
+  min-height: 48px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+.wa-btn:hover { transform: translateY(-2px); }
+
+/* Floating Music Button */
+.music-fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 16px));
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  z-index: 60;
+}
+.music-btn {
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+.music-btn:hover { transform: translateY(-2px); }
+.music-icon { display: inline-flex; align-items: center; }
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.music-btn.is-playing .music-icon { animation: musicPulse 1.6s ease-in-out infinite; }
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.985);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+:root {
+  --bg: #E8EEF5;
+  --ink: #0F172A;
+  --ink-muted: #334155;
+  --accent: #1E3A8A;
+  --on-accent: #FFFFFF;
+  --orb-rose: #FBCFE8;
+  --orb-sky: #BAE6FD;
+  --orb-amber: #FDE68A;
+  --font-display: "Cormorant Garamond", "Noto Serif Tamil", "Noto Sans Devanagari", "Noto Naskh Arabic", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", "Noto Serif Tamil", "Noto Sans Devanagari", "Noto Naskh Arabic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(56px);
+  will-change: transform;
+}
+.orb-1 { top: -80px; left: -60px; width: 320px; height: 320px; background: var(--orb-sky); opacity: 0.72; animation: driftOrb 9s ease-in-out infinite; }
+.orb-2 { top: 32%; right: -80px; width: 360px; height: 360px; background: var(--orb-rose); opacity: 0.62; animation: driftOrb 13s ease-in-out infinite reverse; }
+.orb-3 { bottom: 40px; left: 20%; width: 290px; height: 290px; background: var(--orb-amber); opacity: 0.52; animation: driftOrb 11s ease-in-out infinite; }
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 0 12px rgba(255,255,255,0.9);
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+.sp-1 { top: 18%; left: 16%; animation-delay: 0s; }
+.sp-2 { top: 44%; right: 14%; animation-delay: 1.4s; }
+.sp-3 { bottom: 26%; left: 72%; animation-delay: 2.6s; }
+.sp-4 { top: 72%; left: 12%; animation-delay: 0.8s; }
+
+@keyframes driftOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(22px, -26px) scale(1.09); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+@keyframes sealBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+.opening-screen { background: rgba(232, 238, 245, 0.72); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.glass-panel, .open-card, .hero-card, .ceremony-card, .ev-card, .cd-box {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+  border-radius: 26px;
+}
+.hero-card, .open-card { position: relative; overflow: hidden; }
+.hero-card::after, .open-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: shimmerSweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.env-seal-circle { animation: sealBreath 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.open-btn { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px rgba(30, 58, 138, 0.26); }
+.open-bar { width: 64px; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.75); }
+
+.hero-pill { background: rgba(255,255,255,0.85); border: 1px solid #fff; color: var(--accent); }
+.hero-date { color: var(--accent); }
+.hero-sub { color: var(--ink-muted); }
+
+.c-name { color: var(--accent); }
+.ev-card { border-radius: 20px; }
+.ev-badge { border-radius: 14px; background: var(--accent); color: var(--on-accent); }
+.ev-actions { border-top: 1px solid rgba(15, 23, 42, 0.1); }
+.ev-link { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+.cd-box { border-radius: 18px; }
+.cd-num { color: var(--accent); }
+
+.featured-card {
+  border-radius: 28px;
+  background: linear-gradient(145deg, #1E3A8A, #172554);
+  color: var(--on-accent);
+  box-shadow: 0 22px 46px rgba(30, 58, 138, 0.28);
+}
+.featured-pill { background: rgba(255,255,255,0.18); color: var(--on-accent); }
+.feat-primary { background: #fff; color: var(--accent); }
+.feat-secondary { border: 1.5px solid rgba(255,255,255,0.65); color: #fff; }
+
+.wa-btn { background: var(--accent); color: var(--on-accent); box-shadow: 0 12px 26px rgba(30, 58, 138, 0.25); }
+.music-btn {
+  background: rgba(255,255,255,0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #fff;
+  color: var(--accent);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+  </style>
+</head>
+<body class="is-locked">
+  
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="sparkle sp-1"></div>
+    <div class="sparkle sp-2"></div>
+    <div class="sparkle sp-3"></div>
+    <div class="sparkle sp-4"></div>
+  </div>
+
+  <!-- 1) Opening Screen -->
+  <section id="opening" class="opening-screen" aria-label="Open wedding invitation">
+    <div class="open-topbar">
+      <span id="open-date"></span>
+      <span id="open-loc"></span>
+    </div>
+
+    
+    <div class="open-card">
+      <div id="envelope-hit" class="env-wrap" role="button" tabindex="0" aria-label="Tap to unseal envelope">
+        <svg viewBox="0 0 220 144" fill="none" class="env-svg">
+          <rect x="4" y="4" width="212" height="136" rx="16" fill="rgba(255,255,255,0.62)" stroke="rgba(30,58,138,0.32)" stroke-width="1.5"/>
+          <path class="env-flap" d="M8 10L110 80L212 10" stroke="rgba(30,58,138,0.42)" stroke-width="1.5" fill="rgba(255,255,255,0.35)"/>
+          <g class="env-seal-group">
+            <circle cx="110" cy="78" r="28" fill="#1E3A8A" class="env-seal-circle"/>
+            <circle cx="110" cy="78" r="23" stroke="rgba(255,255,255,0.72)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text id="seal-text" x="110" y="83" text-anchor="middle" fill="#FFFFFF" font-family="Cormorant Garamond, serif" font-weight="700" font-size="16">G&amp;B</text>
+          </g>
+        </svg>
+      </div>
+      <span class="open-kicker">Glass Edition Invitation</span>
+      <p id="open-couple" class="open-couple-name"></p>
+      <p class="open-copy">Tap below to unseal the wedding invitation.</p>
+      <button id="open-btn" type="button" class="open-btn">
+        <span>Open invitation</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </button>
+    </div>
+
+    <div class="open-bar" aria-hidden="true"></div>
+  </section>
+
+  <main id="invite-main" class="page-wrap">
+    <!-- 2) Hero -->
+    <section id="hero" class="sec">
+      <div class="hero-card reveal">
+        <span class="hero-pill">Save the date</span>
+        <h1 id="hero-couple" class="hero-couple"></h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <p id="hero-date" class="hero-date"></p>
+        <p id="hero-sub" class="hero-sub"></p>
+      </div>
+    </section>
+
+    <!-- 3) Ceremony -->
+    <section id="ceremony" class="sec sec-tint">
+      <div class="ceremony-card reveal">
+        <span class="sec-kicker">The Ceremony</span>
+        <div id="parents-wrap" class="parents-grid">
+          <p id="gp-text" class="parent-name"></p>
+          <p id="parents-and" class="parent-and">and</p>
+          <p id="bp-text" class="parent-name"></p>
+        </div>
+        <p id="ceremony-tag" class="ceremony-tag"></p>
+        <div class="ceremony-names">
+          <p id="groom-name" class="c-name"></p>
+          <span class="c-amp" aria-hidden="true">&amp;</span>
+          <p id="bride-name" class="c-name"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Celebrations -->
+    <section id="celebrations" class="sec">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="sec-kicker">Schedule</span>
+          <h2 class="sec-title">Celebrations</h2>
+        </div>
+        <div id="events-grid" class="events-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5) Countdown -->
+    <section id="countdown" class="sec sec-tint">
+      <div class="cd-wrap reveal">
+        <h2 class="sec-title">Counting the Moments</h2>
+        <div class="cd-grid" role="timer" aria-live="off">
+          <div class="cd-box">
+            <span id="cd-days" class="cd-num">00</span>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-hours" class="cd-num">00</span>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-minutes" class="cd-num">00</span>
+            <span class="cd-lbl">Mins</span>
+          </div>
+          <div class="cd-box">
+            <span id="cd-seconds" class="cd-num">00</span>
+            <span class="cd-lbl">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) Featured Main Event(s) -->
+    <section id="main-event" class="sec">
+      <div id="featured-list" class="featured-list"></div>
+    </section>
+
+    <!-- 7) Closing & Share on WhatsApp -->
+    <footer id="closing" class="sec closing-sec">
+      <div class="closing-inner reveal">
+        <p id="closing-note" class="closing-note"></p>
+        <a id="wa-share" href="#" target="_blank" rel="noopener" class="wa-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Share on WhatsApp</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- 8) Persistent Floating Music Toggle -->
+  <div class="music-fab">
+    <button id="music-toggle" type="button" aria-pressed="false" class="music-btn">
+      <span id="music-icon" class="music-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg></span>
+      <span id="music-label">Music Off</span>
+    </button>
+  </div>
+
+  <script>
+const D = /*DATA*/{
+  "groom": "Groom Name",
+  "bride": "Bride Name",
+  "seal": "G&B",
+  "gp": "Parents of Groom",
+  "bp": "Parents of Bride",
+  "tag": "Together with their families, joyfully invite you to celebrate the wedding of",
+  "note": "With love and gratitude, we look forward to celebrating with you.",
+  "main": 2,
+  "song": "",
+  "events": [
+    { "name": "Mehendi Celebration", "date": "2027-02-13", "time": "12:30 PM", "start": "12:30", "where": "Garden Courtyard, City", "card": false },
+    { "name": "Sangeet Evening", "date": "2027-02-13", "time": "7:00 PM", "start": "19:00", "where": "Lakeside Pavilion, City", "card": false },
+    { "name": "The Wedding Ceremony", "date": "2027-02-14", "time": "10:30 AM", "start": "10:30", "where": "Grand Heritage Hall, City", "card": true },
+    { "name": "Grand Reception", "date": "2027-02-14", "time": "7:30 PM", "start": "19:30", "where": "Royal Lawn, City", "card": false }
+  ],
+  "template": "glass"
+}/*END*/;
+const ICON_ON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+const ICON_OFF = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
+
+(function () {
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (id) => document.getElementById(id);
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DAYS_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+  function parseDate(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+      return { y: '', m: '', d: '', dayName: '', monthShort: '', monthLong: '', full: dateStr || '', dots: dateStr || '' };
+    }
+    const parts = dateStr.split('-').map(Number);
+    const y = parts[0], m = parts[1], d = parts[2];
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const dayName = DAYS_LONG[dt.getUTCDay()];
+    const monthShort = MONTHS_SHORT[m - 1] || '';
+    const monthLong = MONTHS_LONG[m - 1] || '';
+    const dd = String(d).padStart(2, '0');
+    const mm = String(m).padStart(2, '0');
+    return {
+      y: String(y),
+      m: mm,
+      d: dd,
+      dayName: dayName,
+      monthShort: monthShort,
+      monthLong: monthLong,
+      full: d + ' ' + monthLong + ' ' + y,
+      dots: dd + ' · ' + mm + ' · ' + y
+    };
+  }
+
+  function mapsUrl(where) {
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(where || '');
+  }
+
+  function fmtUTC(dt) {
+    return dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  }
+
+  function cal(ev) {
+    const title = (ev.name ? ev.name + ' — ' : '') + (D.groom || '') + ' & ' + (D.bride || '');
+    let dates = '';
+    if (ev.date && /^\d{4}-\d{2}-\d{2}$/.test(ev.date)) {
+      if (ev.start && /^\d{2}:\d{2}$/.test(ev.start)) {
+        const startDt = new Date(ev.date + 'T' + ev.start + ':00+05:30');
+        const endDt = new Date(startDt.getTime() + 2 * 60 * 60 * 1000);
+        dates = fmtUTC(startDt) + '/' + fmtUTC(endDt);
+      } else {
+        const parts = ev.date.split('-').map(Number);
+        const startDay = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        const nextDay = new Date(startDay.getTime() + 86400000);
+        const s1 = startDay.toISOString().slice(0, 10).replace(/-/g, '');
+        const s2 = nextDay.toISOString().slice(0, 10).replace(/-/g, '');
+        dates = s1 + '/' + s2;
+      }
+    }
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(title)
+      + (dates ? '&dates=' + encodeURIComponent(dates) : '')
+      + '&location=' + encodeURIComponent(ev.where || '')
+      + '&details=' + encodeURIComponent(D.tag || '');
+  }
+
+  // Sort events chronologically without losing D.main reference
+  const rawEvents = Array.isArray(D.events) ? D.events : [];
+  const mainEv = rawEvents[D.main] || rawEvents[0] || null;
+  const sortedEvents = rawEvents.slice().sort((a, b) => {
+    const ka = (a.date || '9999-99-99') + ' ' + (a.start || '00:00');
+    const kb = (b.date || '9999-99-99') + ' ' + (b.start || '00:00');
+    return ka.localeCompare(kb);
+  });
+
+  // Populate text fields safely
+  const coupleText = (D.groom || '') + ' & ' + (D.bride || '');
+  const mainDateInfo = mainEv ? parseDate(mainEv.date) : parseDate('');
+  const sealText = (D.seal || ((D.groom || 'G')[0] + '&' + (D.bride || 'B')[0])).slice(0, 6);
+
+  if ($('open-date')) $('open-date').textContent = mainDateInfo.dots || '';
+  if ($('open-loc')) $('open-loc').textContent = mainEv && mainEv.where ? mainEv.where : '';
+  if ($('seal-text')) $('seal-text').textContent = sealText;
+  if ($('open-couple')) $('open-couple').textContent = coupleText;
+
+  if ($('hero-couple')) $('hero-couple').textContent = coupleText;
+  if ($('hero-date')) $('hero-date').textContent = mainDateInfo.full || '';
+  if ($('hero-sub')) {
+    const parts = [];
+    if (mainDateInfo.dayName) parts.push(mainDateInfo.dayName);
+    if (mainEv && mainEv.where) parts.push(mainEv.where);
+    $('hero-sub').textContent = parts.join(' · ');
+  }
+
+  // Parents & Ceremony
+  const parentsWrap = $('parents-wrap');
+  const gpEl = $('gp-text'), bpEl = $('bp-text'), andEl = $('parents-and');
+  const hasGp = Boolean(D.gp && D.gp.trim());
+  const hasBp = Boolean(D.bp && D.bp.trim());
+  if (parentsWrap) {
+    if (!hasGp && !hasBp) {
+      parentsWrap.hidden = true;
+    } else {
+      if (gpEl) { gpEl.textContent = D.gp || ''; gpEl.hidden = !hasGp; }
+      if (bpEl) { bpEl.textContent = D.bp || ''; bpEl.hidden = !hasBp; }
+      if (andEl) { andEl.hidden = !(hasGp && hasBp); }
+      if (!(hasGp && hasBp)) parentsWrap.classList.add('single-parent');
+    }
+  }
+  if ($('ceremony-tag')) $('ceremony-tag').textContent = D.tag || '';
+  if ($('groom-name')) $('groom-name').textContent = D.groom || '';
+  if ($('bride-name')) $('bride-name').textContent = D.bride || '';
+
+  // Render Events List
+  const eventsGrid = $('events-grid');
+  if (eventsGrid) {
+    if (sortedEvents.length === 0) {
+      const sec = $('celebrations');
+      if (sec) sec.hidden = true;
+    } else {
+      eventsGrid.innerHTML = sortedEvents.map((ev, idx) => {
+        const di = parseDate(ev.date);
+        const timeLine = [di.dayName, ev.time].filter(Boolean).join(' · ');
+        const altBadge = idx % 2 === 1 ? ' is-alt' : '';
+        return '<article class="ev-card reveal" style="--delay:' + (idx * 90) + 'ms">'
+          + '<div class="ev-top">'
+          + '<div class="ev-badge' + altBadge + '">'
+          + '<span class="ev-day">' + esc(di.d || '--') + '</span>'
+          + '<span class="ev-mon">' + esc(di.monthShort || '') + '</span>'
+          + '</div>'
+          + '<div class="ev-info">'
+          + '<h3 class="ev-name">' + esc(ev.name) + '</h3>'
+          + (timeLine ? '<p class="ev-time">' + esc(timeLine) + '</p>' : '')
+          + (ev.where ? '<p class="ev-where">' + esc(ev.where) + '</p>' : '')
+          + '</div>'
+          + '</div>'
+          + '<div class="ev-actions">'
+          + '<a class="ev-link ev-dir" href="' + esc(mapsUrl(ev.where)) + '" target="_blank" rel="noopener">Directions</a>'
+          + '<a class="ev-link ev-cal" href="' + esc(cal(ev)) + '" target="_blank" rel="noopener">Add to calendar</a>'
+          + '</div>'
+          + '</article>';
+      }).join('');
+    }
+  }
+
+  // Render Featured Cards (card: true)
+  const featuredEvents = sortedEvents.filter((ev) => ev.card === true);
+  const featuredSection = $('main-event');
+  const featuredList = $('featured-list');
+  if (featuredSection && featuredList) {
+    if (featuredEvents.length === 0) {
+      featuredSection.hidden = true;
+    } else {
+      featuredList.innerHTML = featuredEvents.map((ev, idx) => {
+        const di = parseDate(ev.date);
+        const dateTime = [di.dayName && di.full ? di.dayName + ', ' + di.full : di.full, ev.time].filter(Boolean).join(' · ');
+        return '<article class="featured-card reveal" style="--delay:' + (idx * 110) + 'ms">'
+          + '<span class="featured-pill">Main Event</span>'
+          + '<h2 class="featured-title">' + esc(ev.name) + '</h2>'
+          + (dateTime ? '<p class="featured-meta">' + esc(dateTime) + '</p>' : '')
+          + (ev.where ? '<p class="featured-where">' + esc(ev.where) + '</p>' : '')
+          + '<div class="featured-actions">'
+          + '<a class="feat-btn feat-primary" href="' + esc(mapsUrl(ev.where)) + '" target="_blank" rel="noopener">Directions</a>'
+          + '<a class="feat-btn feat-secondary" href="' + esc(cal(ev)) + '" target="_blank" rel="noopener">Add to calendar</a>'
+          + '</div>'
+          + '</article>';
+      }).join('');
+    }
+  }
+
+  // Closing & WhatsApp share
+  if ($('closing-note')) $('closing-note').textContent = D.note || '';
+  const waBtn = $('wa-share');
+  if (waBtn) {
+    const msg = 'You are warmly invited to the wedding of ' + coupleText
+      + (mainDateInfo.full ? ' on ' + mainDateInfo.full : '') + '! ';
+    waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(msg + location.href);
+  }
+
+  // Countdown (IST +05:30)
+  let targetTime = 0;
+  if (mainEv && mainEv.date && /^\d{4}-\d{2}-\d{2}$/.test(mainEv.date)) {
+    const startPart = (mainEv.start && /^\d{2}:\d{2}$/.test(mainEv.start)) ? mainEv.start + ':00' : '00:00:00';
+    targetTime = new Date(mainEv.date + 'T' + startPart + '+05:30').getTime();
+  }
+  const cdIds = ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'];
+  const prevVals = ['', '', '', ''];
+  function updateCountdown() {
+    const diff = Math.max(0, targetTime - Date.now());
+    const vals = [
+      String(Math.floor(diff / 86400000)).padStart(2, '0'),
+      String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'),
+      String(Math.floor((diff / 60000) % 60)).padStart(2, '0'),
+      String(Math.floor((diff / 1000) % 60)).padStart(2, '0')
+    ];
+    vals.forEach((v, i) => {
+      const el = $(cdIds[i]);
+      if (el && prevVals[i] !== v) {
+        el.textContent = v;
+        if (!reducedMotion && prevVals[i] !== '') {
+          el.classList.remove('cd-tick');
+          void el.offsetWidth;
+          el.classList.add('cd-tick');
+        }
+        prevVals[i] = v;
+      }
+    });
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Music engine (MP3 Audio or soft built-in Web Audio chime)
+  let musicOn = false;
+  let audioEl = null;
+  let audioCtx = null;
+  let chimeTimer = null;
+  const CHIME_NOTES = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+  let noteIdx = 0;
+
+  function playSoftChime() {
+    if (!musicOn || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(CHIME_NOTES[noteIdx % CHIME_NOTES.length], now);
+    noteIdx++;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.25);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 2.2);
+  }
+
+  function updateMusicUI() {
+    const btn = $('music-toggle');
+    const icon = $('music-icon');
+    const label = $('music-label');
+    if (btn) btn.setAttribute('aria-pressed', String(musicOn));
+    if (icon) icon.innerHTML = musicOn ? ICON_ON : ICON_OFF;
+    if (label) label.textContent = musicOn ? 'Music On' : 'Music Off';
+    if (btn) btn.classList.toggle('is-playing', musicOn);
+  }
+
+  function startMusic() {
+    if (musicOn) return;
+    musicOn = true;
+    if (D.song && D.song.trim()) {
+      try {
+        if (!audioEl) {
+          audioEl = new Audio(D.song.trim());
+          audioEl.loop = true;
+        }
+        const p = audioEl.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } catch (e) {}
+    } else {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          playSoftChime();
+          clearInterval(chimeTimer);
+          chimeTimer = setInterval(playSoftChime, 2300);
+        }
+      } catch (e) {}
+    }
+    updateMusicUI();
+  }
+
+  function stopMusic() {
+    musicOn = false;
+    if (audioEl) { try { audioEl.pause(); } catch (e) {} }
+    if (chimeTimer) { clearInterval(chimeTimer); chimeTimer = null; }
+    updateMusicUI();
+  }
+
+  const musicBtn = $('music-toggle');
+  if (musicBtn) {
+    musicBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (musicOn) stopMusic(); else startMusic();
+    });
+  }
+
+  // Scroll-reveal observer
+  function initReveals() {
+    const items = document.querySelectorAll('.reveal');
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    items.forEach((el) => io.observe(el));
+  }
+
+  // Auto-scroll (starts ~4s after open, loops gently, stops permanently on user interaction)
+  let autoKilled = false;
+  let rafId = null;
+  let pauseTimer = null;
+  let startTimer = null;
+
+  function killAutoScroll() {
+    if (autoKilled) return;
+    autoKilled = true;
+    if (startTimer) { clearTimeout(startTimer); startTimer = null; }
+    if (pauseTimer) { clearTimeout(pauseTimer); pauseTimer = null; }
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  ['wheel', 'touchstart', 'keydown'].forEach((evt) => {
+    window.addEventListener(evt, killAutoScroll, { passive: true });
+  });
+  window.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.closest && (e.target.closest('#music-toggle') || e.target.closest('#open-btn'))) return;
+    killAutoScroll();
+  }, { passive: true });
+
+  function startAutoScroll() {
+    if (autoKilled || reducedMotion) return;
+    let lastTs = null;
+    let posY = window.scrollY || 0;
+    const speedPxPerSec = 38;
+
+    function step(ts) {
+      if (autoKilled) return;
+      if (lastTs == null) lastTs = ts;
+      const dt = Math.min(64, ts - lastTs) / 1000;
+      lastTs = ts;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (maxScroll <= 10) return;
+
+      posY += speedPxPerSec * dt;
+      if (posY >= maxScroll) {
+        window.scrollTo(0, maxScroll);
+        pauseTimer = setTimeout(() => {
+          if (autoKilled) return;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          pauseTimer = setTimeout(() => {
+            if (autoKilled) return;
+            posY = 0;
+            lastTs = null;
+            rafId = requestAnimationFrame(step);
+          }, 2400);
+        }, 2000);
+        return;
+      }
+      window.scrollTo(0, posY);
+      rafId = requestAnimationFrame(step);
+    }
+    rafId = requestAnimationFrame(step);
+  }
+
+  // Opening screen interaction
+  const openScreen = $('opening');
+  const openBtn = $('open-btn');
+  let opened = false;
+
+  function openInvitation() {
+    if (opened) return;
+    opened = true;
+    startMusic();
+    if (openScreen) {
+      openScreen.classList.add('is-opening');
+      const delay = reducedMotion ? 0 : 750;
+      setTimeout(() => {
+        openScreen.hidden = true;
+        document.body.classList.remove('is-locked');
+        window.scrollTo(0, 0);
+        initReveals();
+        if (!reducedMotion && !autoKilled) {
+          startTimer = setTimeout(startAutoScroll, 4000);
+        }
+      }, delay);
+    } else {
+      document.body.classList.remove('is-locked');
+      initReveals();
+    }
+  }
+
+  if (openBtn) openBtn.addEventListener('click', openInvitation);
+  const sealHit = $('envelope-hit');
+  if (sealHit) sealHit.addEventListener('click', openInvitation);
+})();
+
+  </script>
+</body>
+</html>
